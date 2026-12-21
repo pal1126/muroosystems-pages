@@ -6,6 +6,7 @@ on:
       - .github/workflows/pages.yml
       - assets/site-search*.js
       - 404.html
+      - assets/uz-nukem-signing.webp
       - assets/search-engine.js
       - assets/search-excerpts.js
       - qa/**
@@ -38,6 +39,7 @@ jobs:
       - name: Prepare the complete bilingual release
         run: |
           python qa/profile_name.py public
+          cp assets/uz-nukem-signing.webp public/assets/
           cp 404.html public/404.html
           cp assets/search-engine.js assets/site-search{,-en}.js assets/search-excerpts.js public/assets/
           python qa/prepare_redirects.py public

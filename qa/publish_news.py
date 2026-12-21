@@ -69,13 +69,27 @@ def publish_news(root):
         html = html.replace(card, new_card + card, 1)
         page.write_text(re.sub(r'\b90(?= items| 件|件|</p>)', '91', html))
         links = "".join(f'<li><a href="{link}">{name}</a> · {date}</li>' for date, name, link in SOURCES)
-        body = (f'<p>{lead}</p><h2>{role}</h2><p>{scope}</p><h2>{skills}</h2><p>{training}</p>'
+        photo = url.split(f"/{lang}/archive/")[0] + "/assets/uz-nukem-signing.webp"
+        alt = ("UzatomとNUKEMの代表者が署名済みの設立文書を掲げる様子" if lang == "ja" else
+               "Representatives of Uzatom and NUKEM holding the signed founding documents")
+        caption = ("Uz-Nukem Engineering設立文書の調印式（2026年12月18日、タシケント）" if lang == "ja" else
+                   "Signing ceremony for Uz-Nukem Engineering, Tashkent, 18 December 2026")
+        figure = (f'<figure class="signing-photo" style="margin:1.5rem auto;max-width:100%">'
+                  f'<a href="{photo}"><img src="{photo}" width="1280" height="853" alt="{alt}" '
+                  f'style="display:block;width:100%;height:auto;object-fit:contain"></a>'
+                  f'<figcaption style="margin-top:.6rem;font-size:.9em">{caption}</figcaption></figure>')
+        body = (f'<p>{lead}</p>{figure}<h2>{role}</h2><p>{scope}</p><h2>{skills}</h2><p>{training}</p>'
                 f'<h2>{sources}</h2><ul>{links}</ul><p>{updated} · <time datetime="2026-12-21">2026-12-21</time></p>')
         start = template.index('<div class="original-prose"')
         end = template.index('<a class="text-link article-back"', start)
         content = revise(template[:start]) + f'<div class="original-prose" lang="{lang}">{body}</div>'
         content += f'<nav class="article-pagination"><a href="{href}"><span>{older}</span><strong>{old_title}</strong><time datetime="2026-07-25">2026-07-25</time></a></nav>'
         content += revise(template[end:])
+        content = content.replace('</head>', f'<meta property="og:image" content="{photo}">'
+                                  f'<meta property="og:image:alt" content="{alt}">'
+                                  f'<meta name="twitter:image" content="{photo}">'
+                                  f'<meta name="twitter:image:alt" content="{alt}"></head>')
+        content = content.replace('"@type":"Article"', f'"@type":"Article","image":"{photo}"')
         article.parent.mkdir(exist_ok=True)
         article.write_text(content.replace('"datePublished":"2026-12-18"', '"datePublished":"2026-12-18","dateModified":"2026-12-21"'))
         previous.write_text(re.sub(
