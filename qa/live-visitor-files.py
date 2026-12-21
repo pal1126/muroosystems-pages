@@ -7,9 +7,9 @@ from urllib.request import urlopen
 
 base = environ["SITE_URL"].rstrip("/")
 assets = ["site.js", "search-engine.js", "search-excerpts.js", "site-search.js",
-          "site-search-en.js", "site-search-ja.json", "site-search-en.json"]
+          "site-search-en.js", "site-search-ja.json", "site-search-en.json", "source-search-ja.json", "source-search-en.json"]
 routes = [f"{lang}/{page}" for lang in ("ja", "en")
-          for page in ("", "business/", "company/", "projects/", "contact/", "search/")]
+          for page in ("", "business/", "company/", "projects/", "contact/", "search/", "news/", "archive/uz-nukem-engineering/")]
 routes.append("")
 routes.extend("assets/" + name for name in assets)
 for route in routes:
