@@ -8,11 +8,11 @@ from urllib.request import urlopen
 base = environ["SITE_URL"].rstrip("/")
 assets = ["uz-nukem-signing.webp", "site.js", "search-engine.js", "search-excerpts.js", "site-search.js",
           "site-search-en.js", "site-search-ja.json", "site-search-en.json", "source-search-ja.json", "source-search-en.json"]
-routes = [f"{lang}/{page}" for lang in ("ja", "en")
-          for page in ("", "business/", "nuclear/", "history/", "integration/", "company/", "projects/", "contact/", "search/", "news/", "archive/uz-nukem-engineering/")]
-routes.append("")
+from concurrent.futures import ThreadPoolExecutor
+routes = [p.parent.relative_to("public").as_posix() + "/" for p in sorted(Path("public").glob("*/**/index.html"))]
+routes.extend(["", "sitemap.xml", "robots.txt"])
 routes.extend("assets/" + name for name in assets)
-for route in routes:
+def verify(route):
     path = Path("public", route)
     expected = (path / "index.html" if path.is_dir() else path).read_bytes()
     for attempt in range(4):
@@ -28,3 +28,7 @@ for route in routes:
             sleep(5)
     else:
         raise SystemExit(f"{route}: {problem}")
+
+with ThreadPoolExecutor(max_workers=4) as pool:
+    list(pool.map(verify, routes))
+print("Verified all", len(routes), "published routes and assets")

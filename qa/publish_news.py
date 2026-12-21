@@ -1,4 +1,4 @@
-"""Publish the December joint venture announcement in the bilingual static release."""
+"""Publish December project news in the bilingual static release."""
 import json
 import re
 import sys
@@ -58,16 +58,31 @@ def publish_news(root):
         href = re.search(r'href="([^"]+)"', first).group(1)
         target = href.replace(PREVIOUS, STORY)
         assert target != href and len(rows) == 3
+        ja = lang == "ja"
+        it_title = ("イタリア・JRCイスプラの放射性廃棄物固化設備計画、第2のマイルストーンを達成" if ja else
+                    "NUKEM reaches second milestone on new grouting station at JRC Ispra")
+        it_lead = ("NUKEMが率いる企業連合は、欧州委員会共同研究センター（JRC）のイスプラ拠点で、新たな放射性廃棄物固化設備の建設に向けた初期計画書の提出と現地調査を終えました。" if ja else
+                   "The NUKEM-led consortium has submitted the initial plans and completed a site survey for a new radioactive waste conditioning facility at the European Commission’s Joint Research Centre in Ispra, Italy.")
+        it_scope = ("JRCは2025年12月に同企業連合に発注しました。NUKEMとイタリアのACTA Srlが、指定下請企業のFucina Italia Srlとともに、66カ月にわたり設計、機器の供給、据付、試験、試運転を担当します。" if ja else
+                    "JRC awarded the contract in December 2025. NUKEM and its consortium partner ACTA Srl, supported by nominated subcontractor Fucina Italia Srl, will design, supply, install, test and commission the station over 66 months.")
+        it_progress = ("2026年1月のキックオフ会議を経て、既存建屋の3Dレーザースキャンを含む現地調査を実施しました。NUKEMは12月16日、同月中旬に第2のマイルストーンに到達したと発表しました。" if ja else
+                       "After the January 2026 kick-off meeting, the team surveyed the existing building using 3D laser scanning. On 16 December, NUKEM announced that the project had reached its second milestone in mid-December.")
+        it_target = href.replace(PREVIOUS, "jrc-ispra")
+        it_url = old_url.replace(PREVIOUS, "jrc-ispra")
+        xml = xml.replace("</urlset>", f"<url><loc>{it_url}</loc></url></urlset>")
+        def italy(value):
+            return value.replace(PREVIOUS, "jrc-ispra").replace("2026-07-25", "2026-12-16").replace(old_title, it_title)
         def revise(value):
             return value.replace(PREVIOUS, STORY).replace("2026-07-25", DATE).replace(old_title, title)
-        home.write_text(html.replace(first, revise(first) + first, 1).replace(rows[-1], "", 1))
+        home.write_text(html.replace(first, revise(first) + italy(first) + first, 1).replace(rows[-2], "", 1).replace(rows[-1], "", 1))
         page = root / lang / "news/index.html"
         html = page.read_text()
         card = re.search(r'<article class="catalog-item".*?</article>', html, re.S).group()
         new_card = re.sub(r'</strong><span>.*?</span>', f'</strong><span> {lead}</span>', revise(card), flags=re.S)
         assert title in new_card and lead in new_card
-        html = html.replace(card, new_card + card, 1)
-        page.write_text(re.sub(r'\b90(?= items| 件|件|</p>)', '91', html))
+        it_card = re.sub(r'</strong><span>.*?</span>', f'</strong><span> {it_lead}</span>', italy(card), flags=re.S)
+        html = html.replace(card, new_card + it_card + card, 1)
+        page.write_text(re.sub(r'\b90(?= items| 件|件|</p>)', '92', html))
         links = "".join(f'<li><a href="{link}">{name}</a> · {date}</li>' for date, name, link in SOURCES)
         photo = url.split(f"/{lang}/archive/")[0] + "/assets/uz-nukem-signing.webp"
         photo_path = target.split(f"/{lang}/archive/")[0] + "/assets/uz-nukem-signing.webp"
@@ -84,7 +99,37 @@ def publish_news(root):
         start = template.index('<div class="original-prose"')
         end = template.index('<a class="text-link article-back"', start)
         content = revise(template[:start]) + f'<div class="original-prose" lang="{lang}">{body}</div>'
-        content += f'<nav class="article-pagination"><a href="{href}"><span>{older}</span><strong>{old_title}</strong><time datetime="2026-07-25">2026-07-25</time></a></nav>'
+        old_link = f'<a href="{href}"><span>{older}</span><strong>{old_title}</strong><time datetime="2026-07-25">2026-07-25</time></a>'
+        new_link = f'<a href="{target}"><span>{newer}</span><strong>{title}</strong><time datetime="{DATE}">{DATE}</time></a>'
+        content += f'<nav class="article-pagination">{italy(old_link)}</nav>'
+        source = "https://www.nukemtechnologies.de/en/news/nukem-launches-major-project-to-build-the-new-grouting-station-at-jrc-ispra"
+        project = it_target.replace("archive/jrc-ispra/", "projects/#italy")
+        label = "イタリアのプロジェクト" if ja else "Project in Italy"
+        it_body = (f'<div class="original-prose" lang="{lang}"><p>{it_lead}</p><p>{it_scope}</p><p>{it_progress}</p>'
+                   f'<p><a href="{source}">NUKEM Technologies · 2026-12-16</a></p><p><a href="{project}">{label}</a></p></div>'
+                   f'<nav class="article-pagination">{new_link}{old_link}</nav>')
+        it_file = previous.parent.parent / "jrc-ispra/index.html"
+        it_file.parent.mkdir(exist_ok=True)
+        it_file.write_text(italy(template[:start]) + it_body + italy(template[end:]))
+        link = f'<a class="text-link" href="{it_target}">{it_title}</a>'
+        country = "イタリア" if ja else "Italy"
+        stage = "現地調査完了" if ja else "Site survey complete"
+        name = "JRCイスプラの放射性廃棄物固化設備" if ja else "New grouting station at JRC Ispra"
+        block = (f'<article id="italy" class="projects-country-card" data-project-number="05">'
+                 f'<div class="projects-country-meta" data-project-number="05"><p class="eyebrow">{country}</p>'
+                 f'<span class="status">{stage}</span></div><div><h2>{name}</h2><p>{it_lead}</p>'
+                 f'<div class="project-evidence projects-evidence">{link}</div></div></article>')
+        for route, marker in [("projects", 'id="turkmenistan"'), ("nuclear", '<div class="nuclear-reference-grid">'), ("nuclear/cases", '</div><form id="case-filter"')]:
+            file = root / lang / route / "index.html"
+            value = file.read_text()
+            pos = value.index(marker)
+            if route == "projects":
+                pos = value.index("</article>", pos) + len("</article>")
+                value = value[:pos] + block + value[pos:]
+                value = value.replace('<li><a href="#research-cooperation"', f'<li><a href="#italy">{country}</a></li><li><a href="#research-cooperation"', 1)
+            else:
+                value = value[:pos] + f'<p>2026-12-16 · {link}</p>' + value[pos:]
+            file.write_text(value)
         content += revise(template[end:])
         content = content.replace('</head>', f'<meta property="og:image" content="{photo}">'
                                   f'<meta property="og:image:alt" content="{alt}">'
@@ -94,7 +139,7 @@ def publish_news(root):
         article.parent.mkdir(exist_ok=True)
         article.write_text(content.replace('"datePublished":"2026-12-18"', '"datePublished":"2026-12-18","dateModified":"2026-12-21"'))
         previous.write_text(re.sub(
-            r'(<nav class="article-pagination"[^>]*>)', rf'\1<a href="{target}"><span>{newer}</span><strong>{title}</strong><time datetime="{DATE}">{DATE}</time></a>', template))
+            r'(<nav class="article-pagination"[^>]*>)', r'\1' + italy(old_link).replace(older, newer), template))
         text = " ".join(copy[:6])
         for kind in ("site", "source"):
             path = root / "assets" / f"{kind}-search-{lang}.json"
@@ -102,8 +147,15 @@ def publish_news(root):
             if kind == "site":
                 entry = dict(route="archive/" + STORY, url=target, title=title, description=lead, body=text,
                              category="news", date=DATE, aliases="Uz-Nukem Engineering UZATOM Uzatom ウズアトム", prtimes=False)
-                data.insert(next(i for i, row in enumerate(data) if row["route"] == "archive/" + PREVIOUS), entry)
+                it_entry = dict(entry, route="archive/jrc-ispra", url=it_target, title=it_title, description=it_lead,
+                                body=" ".join([it_title,it_lead,it_scope,it_progress]), aliases="Italy Italia JRC Ispra イタリア イスプラ", date="2026-12-16")
+                for row in data:
+                    if row["route"].strip("./") in ("news", "nuclear/cases") and "#" not in row["url"]:
+                        row["body"] = it_title + " " + row["body"]
+                data.insert(next(i for i, row in enumerate(data) if row["route"] == "archive/" + PREVIOUS), it_entry)
+                data.insert(next(i for i, row in enumerate(data) if row["route"] == "archive/" + PREVIOUS) - 1, entry)
             else:
+                data["jrc-ispra"] = dict(title=it_title, body=it_entry["body"], text="2026-12-16 " + it_entry["body"])
                 data[STORY] = dict(title=title, body=text, text=DATE + " " + text)
             path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     sitemap.write_text(xml)

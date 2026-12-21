@@ -106,7 +106,7 @@ const { chromium } = require('playwright');
         await page.goto(home + 'group/?source=bookmark');
         await page.waitForURL(home + 'company/?source=bookmark#group');
         assert.equal(await page.locator(':target').getAttribute('id'), 'group');
-        for (const [route, section] of [['company/', 'nukem-technologies'], ['projects/', 'kazakhstan'], ['fremes/', 'function-development']]) {
+        for (const [route, section] of [['company/', 'nukem-technologies'], ['projects/', 'italy'], ['projects/', 'kazakhstan'], ['fremes/', 'function-development']]) {
           await page.goto(home + route + '#' + section);
           const other = lang === 'ja' ? 'en' : 'ja';
           const switcher = page.locator('a[hreflang="' + other + '"]:visible').last();
