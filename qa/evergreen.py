@@ -101,6 +101,12 @@ def refresh(root):
             old=s
             s=replace(s)
             if not route:
+                heading=t('国境を越えて、<br>専門性をつなぐ。','Bringing expertise together across borders.')
+                copy=t('2006年に設立されたムロオシステムズは、日本を拠点にグループの事業を企画・推進しています。原子力プロジェクトでは、ドイツの技術チームが設計や技術評価を、シンガポールの国際事業チームが各国のお客様やパートナーとの調整を担います。',
+                       'Founded in 2006, Muroosystems leads business development across the group from Japan. On nuclear projects, our engineers in Germany handle design and technical assessments, while our Singapore team coordinates with customers and local partners around the world.')
+                s,n=re.subn(r'(<p class="hf-kicker">COMPANY &amp; GROUP</p><h2>).*?(</h2><p class="hf-company-copy">).*?</p>',
+                            lambda m:m[1]+heading+m[2]+copy+'</p>',s,flags=re.S)
+                if n!=1:raise ValueError('Check homepage company introduction')
                 for key in ('kazakhstan','uzbekistan','kyrgyzstan'):
                     fields=countries[key]
                     s=re.sub(r'(<a href="[^"]*/projects/#'+key+r'"><div><p class="project-country">[^<]+</p>.*?<span class="project-stage">).*?</span><p>.*?</p>',lambda m:m[1]+fields[1]+'</span><p>'+fields[4]+'</p>',s,count=1,flags=re.S)
