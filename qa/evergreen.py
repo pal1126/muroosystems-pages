@@ -101,9 +101,9 @@ def refresh(root):
             old=s
             s=replace(s)
             if not route:
-                heading=t('国境を越えて、<br>専門性をつなぐ。','Bringing expertise together across borders.')
-                copy=t('2006年に設立されたムロオシステムズは、日本を拠点にグループの事業を企画・推進しています。原子力プロジェクトでは、ドイツの技術チームが設計や技術評価を、シンガポールの国際事業チームが各国のお客様やパートナーとの調整を担います。',
-                       'Founded in 2006, Muroosystems leads business development across the group from Japan. On nuclear projects, our engineers in Germany handle design and technical assessments, while our Singapore team coordinates with customers and local partners around the world.')
+                heading=t('技術をつなぎ、<br>産業を支える。','Bringing technologies together to support industry.')
+                copy=t('2006年に広島で創業したムロオシステムズは、物流や商取引を支える情報システムから、社会インフラへと事業を広げてきました。私たちの出発点は、いつも現場の声です。グループ各社が国や分野を越えて知恵と技術を持ち寄り、お客様や地域の皆さまとともに、長く役立つ仕組みをつくります。',
+                       'Founded in Hiroshima in 2006, Muroosystems has grown from developing software for logistics and trade to working on infrastructure that communities rely on. We start by listening to the people who use these systems every day. Our teams bring together expertise from different countries and disciplines to build lasting solutions with customers and communities.')
                 s,n=re.subn(r'(<p class="hf-kicker">COMPANY &amp; GROUP</p><h2>).*?(</h2><p class="hf-company-copy">).*?</p>',
                             lambda m:m[1]+heading+m[2]+copy+'</p>',s,flags=re.S)
                 if n!=1:raise ValueError('Check homepage company introduction')
