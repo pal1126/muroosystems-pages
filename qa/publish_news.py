@@ -94,7 +94,6 @@ def publish_news(root):
             return value.replace(PREVIOUS, "jrc-ispra").replace("2026-07-25", "2026-12-16").replace(old_title, it_title)
         def revise(value):
             return value.replace(PREVIOUS, STORY).replace("2026-07-25", DATE).replace(old_title, title)
-        home.write_text(html.replace(first, revise(first) + italy(first) + first, 1).replace(rows[-2], "", 1).replace(rows[-1], "", 1))
         page = root / lang / "news/index.html"
         html = page.read_text()
         card = re.search(r'<article class="catalog-item".*?</article>', html, re.S).group()
@@ -131,25 +130,6 @@ def publish_news(root):
         it_file = previous.parent.parent / "jrc-ispra/index.html"
         it_file.parent.mkdir(exist_ok=True)
         it_file.write_text(italy(template[:start]) + it_body + italy(template[end:]))
-        link = f'<a class="text-link" href="{it_target}">{it_title}</a>'
-        country = "イタリア" if ja else "Italy"
-        stage = "現地調査完了" if ja else "Site survey complete"
-        name = "JRCイスプラの放射性廃棄物固化設備" if ja else "New grouting station at JRC Ispra"
-        block = (f'<article id="italy" class="projects-country-card" data-project-number="05">'
-                 f'<div class="projects-country-meta" data-project-number="05"><p class="eyebrow">{country}</p>'
-                 f'<span class="status">{stage}</span></div><div><h2>{name}</h2><p>{it_lead}</p>'
-                 f'<div class="project-evidence projects-evidence">{link}</div></div></article>')
-        for route, marker in [("projects", 'id="turkmenistan"'), ("nuclear", '<div class="nuclear-reference-grid">'), ("nuclear/cases", '</div><form id="case-filter"')]:
-            file = root / lang / route / "index.html"
-            value = file.read_text()
-            pos = value.index(marker)
-            if route == "projects":
-                pos = value.index("</article>", pos) + len("</article>")
-                value = value[:pos] + block + value[pos:]
-                value = value.replace('<li><a href="#research-cooperation"', f'<li><a href="#italy">{country}</a></li><li><a href="#research-cooperation"', 1)
-            else:
-                value = value[:pos] + f'<p>2026-12-16 · {link}</p>' + value[pos:]
-            file.write_text(value)
         content += revise(template[end:])
         content = content.replace('</head>', f'<meta property="og:image" content="{photo}">'
                                   f'<meta property="og:image:alt" content="{alt}">'
@@ -170,7 +150,7 @@ def publish_news(root):
                 it_entry = dict(entry, route="archive/jrc-ispra", url=it_target, title=it_title, description=it_lead,
                                 body=" ".join([it_title,it_lead,it_scope,it_progress]), aliases="Italy Italia JRC Ispra イタリア イスプラ", date="2026-12-16")
                 for row in data:
-                    if row["route"].strip("./") in ("news", "nuclear/cases") and "#" not in row["url"]:
+                    if row["route"].strip("./") == "news" and "#" not in row["url"]:
                         row["body"] = it_title + " " + row["body"]
                 data.insert(next(i for i, row in enumerate(data) if row["route"] == "archive/" + PREVIOUS), it_entry)
                 data.insert(next(i for i, row in enumerate(data) if row["route"] == "archive/" + PREVIOUS) - 1, entry)
