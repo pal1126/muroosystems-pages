@@ -18,6 +18,10 @@ def verify(route):
     for attempt in range(4):
         try:
             with urlopen(f"{base}/{route}", timeout=20) as response:
+                if not response.geturl().startswith("https://"):
+                    raise SystemExit("HTTPS required")
+                if not route:
+                    print("HTTPS response, HSTS:", response.headers.get("Strict-Transport-Security"))
                 if response.status == 200 and response.read() == expected:
                     print("Verified", route, len(expected), "bytes")
                     break

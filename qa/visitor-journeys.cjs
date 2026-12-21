@@ -4,15 +4,22 @@ const { chromium } = require('playwright');
   const browser = await chromium.launch({channel: 'chrome'});
   try {
     const fs = require("node:fs");
+    const violations = [];
     const routes = fs.readdirSync("public", {recursive:true}).filter(p => /^(en|ja)\/.*index\.html$/.test(p) && !/http-equiv="refresh"/i.test(fs.readFileSync("public/"+p,"utf8")));
     const overflows = [], count = routes.length;
     const widths = [360,768,1440];
     await Promise.all(Array.from({length:3},async()=>{
       const page = await browser.newPage();
+      page.on('console',msg=>{
+        if(msg.type()==='error' && /content security policy|integrity attribute|valid digest/i.test(msg.text()))
+          violations.push([page.url(),msg.text().slice(0,250)]);
+      });
       await page.route('**/*', r => r.request().url().startsWith('http://localhost:8123/') ? r.continue() : r.abort());
       while(routes.length) {
         const path = routes.pop().replace(/index\.html$/,'');
         await page.goto('http://localhost:8123/muroosystems-pages/'+path,{waitUntil:'domcontentloaded'});
+        assert.equal(await page.locator('meta[http-equiv="Content-Security-Policy"]').count(),1);
+        assert.equal(await page.locator('script[src]:not([integrity])').count(),0);
         if(path.endsWith('/archive/jrc-ispra/')){
           const images = page.locator('figure.editorial img');
           assert.equal(await images.count(),2);
@@ -36,6 +43,8 @@ const { chromium } = require('playwright');
       await page.close();
     }));
     console.log('Layout audit',count,widths,'overflow count',overflows.length,JSON.stringify(overflows.slice(0,30)));
+    console.log('CSP and script integrity errors',violations.length,violations.slice(0,3));
+    assert.equal(violations.length,0);
     assert.equal(overflows.length,0);
     for (const width of [390, 768, 1440]) {
       const plain = await browser.newPage({javaScriptEnabled: false, viewport: {width, height: 900}});
