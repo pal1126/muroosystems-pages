@@ -35,7 +35,27 @@ COPY = {
 }
 
 
+
+def align_navigation(root):
+    for lang, name in (("ja", "イタリア"), ("en", "Italy")):
+        for path in (root / lang).rglob("*.html"):
+            old = path.read_text()
+            s = old.replace("NTES", "NUKEM")
+            if "projects/#italy" not in s or 'projects/#italy" class="ia-link"' not in s:
+                def extend(m):
+                    extra = m[0].replace("#turkmenistan", "#italy").replace("トルクメニスタン", name).replace("Turkmenistan", name)
+                    return m[0] + extra
+                s = re.sub(r'<li class="ia-node"><a href="[^"]*/projects/#turkmenistan" class="ia-link">[^<]+</a></li>', extend, s)
+                s = re.sub(r'<a href="[^"]*/projects/#turkmenistan">[^<]+</a>', extend, s)
+            if old != s:
+                path.write_text(s)
+    for path in (root / "assets").glob("*search*.json"):
+        old = path.read_text()
+        if "NTES" in old:
+            path.write_text(old.replace("NTES", "NUKEM"))
+
 def publish_news(root):
+    align_navigation(root)
     sitemap = root / "sitemap.xml"
     xml = sitemap.read_text()
     for lang, copy in COPY.items():

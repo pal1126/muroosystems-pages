@@ -121,7 +121,7 @@ const { chromium } = require('playwright');
           await back.click();
           await page.waitForURL(home + route);
         }
-        for (const route of ['business/', 'projects/', 'company/', 'contact/']) {
+        for (const route of ['business/', 'projects/', 'company/', 'contact/', 'news/', 'archive/jrc-ispra/', 'archive/uz-nukem-engineering/', 'nuclear/', 'nuclear/cases/']) {
           console.log('Checking', lang, route, width);
           await page.goto(home);
           const path = new URL(route, home).pathname;
