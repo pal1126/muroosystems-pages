@@ -71,7 +71,59 @@ def topics(route):
             "careers/nukem":"careers nuclear contact","company/foundation":"company company/governance history",
             "business/digital-solutions":"business products/trade-dx contact"}.get(route,"")
 
+
+def distinguish_news(root):
+    # Preserve the original event dates, disambiguate two English archive headlines.
+    key = "66f82ece8d40"
+    old = "Hiroshima Economic Report features Visual Desk 2"
+    new = "Hiroshima Economic Report covers off-site Visual Desk 2 demonstrations"
+    for path in (root/"en").rglob("index.html"):
+        s = path.read_text()
+        if old not in s or key not in s:
+            continue
+        if path.parent.name == key:
+            s = s.replace(old,new)
+        else:
+            s = re.sub(r'(<a [^>]*href="[^"]*/archive/66f82ece8d40/"[^>]*>(?:(?!</a>).)*?)'+re.escape(old),lambda m:m[1]+new,s,flags=re.S)
+        path.write_text(s)
+    for name in ("site","source"):
+        p=root/"assets"/(name+"-search-en.json")
+        data=json.loads(p.read_text())
+        record=next(r for r in data if r['route']=="archive/"+key) if name=="site" else data[key]
+        for k,v in record.items():
+            if isinstance(v,str):record[k]=v.replace(old,new)
+        p.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")))
+
+
+def verify_pages(root):
+    pairs={}
+    for lang in ["ja","en"]:
+        titles=set()
+        for path in (root/lang).rglob("index.html"):
+            s=path.read_text()
+            if 'http-equiv="refresh"' in s.lower():
+                continue
+            route=path.parent.relative_to(root/lang).as_posix()
+            title=re.search(r'<title>(.*?)</title>',s,re.S)[1]
+            if title in titles or len(re.findall(r'<h1\b',s))!=1:
+                raise ValueError(f"Review title or main heading: {path}")
+            titles.add(title)
+            if 'reading-v2.css' not in s or 'lang="'+lang+'"' not in s:
+                raise ValueError(str(path))
+            cards=re.findall(r'class="related-information-card"><h3><a href="([^"]+)"',s)
+            targets=[href.split("/"+lang+"/")[-1] for href in cards]
+            if len(set(targets))!=len(targets) or route+"/" in targets:
+                raise ValueError(f"Duplicate or self-referencing card: {path}")
+            if lang=="ja":
+                pairs[route]=targets
+            elif pairs[route]!=targets:
+                print("Review language-specific cards",route,pairs[route],targets)
+            for graph in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
+                json.loads(graph)
+        print(lang,len(titles),"unique document titles")
+
 def polish(root):
+    distinguish_news(root)
     for name in ("ispra-campus.webp","ispra-equipment.webp"):
         dest = root / "assets" / name
         if not dest.exists():
@@ -161,6 +213,7 @@ def polish(root):
                     count+=1
             path.write_text(s)
         print(lang,len(paths),"pages,",count,"contextual link groups")
+    verify_pages(root)
     (root/"index.html").write_bytes((root/"ja/index.html").read_bytes())
 
 if __name__ == "__main__":
