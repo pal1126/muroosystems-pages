@@ -123,7 +123,7 @@ const { chromium } = require('playwright');
         }
         for (const route of ['business/', 'projects/', 'company/', 'contact/', 'news/', 'archive/jrc-ispra/', 'archive/uz-nukem-engineering/', 'nuclear/', 'nuclear/cases/']) {
           console.log('Checking', lang, route, width);
-          await page.goto(home);
+          await page.goto(route === 'nuclear/cases/' ? home + 'nuclear/' : home);
           const path = new URL(route, home).pathname;
           const entry = page.locator('a[href="' + path + '"]:visible').last();
           await entry.click();
