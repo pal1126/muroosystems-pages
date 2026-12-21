@@ -90,6 +90,19 @@ const { chromium } = require('playwright');
       }
       for (const lang of ['ja', 'en']) {
         const home = 'http://localhost:8123/muroosystems-pages/' + lang + '/';
+        await page.goto(home);
+        const country = page.locator('.project-editorial-list a[href$="/projects/#uzbekistan"]');
+        assert.match(await country.innerText(), /Uz-Nukem Engineering/);
+        await country.click();
+        await page.waitForURL(home + 'projects/#uzbekistan');
+        const uz = page.locator('#uzbekistan');
+        assert.match(await uz.innerText(), /Uz-Nukem Engineering/);
+        assert.match(await uz.innerText(), /50 MW/);
+        assert.equal(await uz.locator('#uzbekistan-computing').count(), 1);
+        await uz.locator('a[href$="/archive/uz-nukem-engineering/"]').click();
+        await page.waitForURL(home + 'archive/uz-nukem-engineering/');
+        await page.locator('.original-prose a[href$="/projects/#uzbekistan"]').click();
+        await page.waitForURL(home + 'projects/#uzbekistan');
         await page.goto(home + 'group/?source=bookmark');
         await page.waitForURL(home + 'company/?source=bookmark#group');
         assert.equal(await page.locator(':target').getAttribute('id'), 'group');
