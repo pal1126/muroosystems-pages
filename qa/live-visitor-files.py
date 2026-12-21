@@ -6,7 +6,7 @@ from urllib.error import URLError
 from urllib.request import urlopen
 
 base = environ["SITE_URL"].rstrip("/")
-assets = ["uz-nukem-signing.webp", "site.js", "search-engine.js", "search-excerpts.js", "site-search.js",
+assets = ["reading-v2.css", "ispra-campus.webp", "ispra-equipment.webp", "uz-nukem-signing.webp", "site.js", "search-engine.js", "search-excerpts.js", "site-search.js",
           "site-search-en.js", "site-search-ja.json", "site-search-en.json", "source-search-ja.json", "source-search-en.json"]
 from concurrent.futures import ThreadPoolExecutor
 routes = [p.parent.relative_to("public").as_posix() + "/" for p in sorted(Path("public").glob("*/**/index.html"))]

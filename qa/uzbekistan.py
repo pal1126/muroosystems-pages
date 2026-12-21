@@ -92,3 +92,5 @@ def publish_projects(root):
 
 if __name__ == "__main__":
     publish_projects(Path(sys.argv[1]))
+    from editorial import polish
+    polish(Path(sys.argv[1]))

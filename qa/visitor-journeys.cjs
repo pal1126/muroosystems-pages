@@ -3,6 +3,40 @@ const { chromium } = require('playwright');
 (async () => {
   const browser = await chromium.launch({channel: 'chrome'});
   try {
+    const fs = require("node:fs");
+    const routes = fs.readdirSync("public", {recursive:true}).filter(p => /^(en|ja)\/.*index\.html$/.test(p) && !/http-equiv="refresh"/i.test(fs.readFileSync("public/"+p,"utf8")));
+    const overflows = [], count = routes.length;
+    const widths = [360,768,1440];
+    await Promise.all(Array.from({length:3},async()=>{
+      const page = await browser.newPage();
+      await page.route('**/*', r => r.request().url().startsWith('http://localhost:8123/') ? r.continue() : r.abort());
+      while(routes.length) {
+        const path = routes.pop().replace(/index\.html$/,'');
+        await page.goto('http://localhost:8123/muroosystems-pages/'+path,{waitUntil:'domcontentloaded'});
+        if(path.endsWith('/archive/jrc-ispra/')){
+          const images = page.locator('figure.editorial img');
+          assert.equal(await images.count(),2);
+          for(const img of await images.all()){
+            await img.scrollIntoViewIfNeeded();
+            await img.evaluate(i=>i.decode());
+            assert.ok(await img.evaluate(i=>i.naturalWidth>0 && i.alt.length>0));
+          }
+          assert.ok((await page.locator('meta[property="og:image"]').getAttribute('content')).endsWith('ispra-campus.webp'));
+        }
+        for (const width of widths) {
+          await page.setViewportSize({width,height:900});
+          const result=await page.evaluate(()=>({extra:document.documentElement.scrollWidth-innerWidth,
+            headings:document.querySelectorAll('main h1').length,
+            missing:document.querySelectorAll('main img:not([alt])').length}));
+          assert.equal(result.headings,1,path);
+          assert.equal(result.missing,0,path);
+          if(result.extra>1)overflows.push([path,width,result.extra]);
+        }
+      }
+      await page.close();
+    }));
+    console.log('Layout audit',count,widths,'overflow count',overflows.length,JSON.stringify(overflows.slice(0,30)));
+    assert.equal(overflows.length,0);
     for (const width of [390, 768, 1440]) {
       const plain = await browser.newPage({javaScriptEnabled: false, viewport: {width, height: 900}});
       await plain.goto('http://localhost:8123/muroosystems-pages/');
