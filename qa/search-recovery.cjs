@@ -185,7 +185,8 @@ const { chromium } = require('playwright');
         const dimensions = await photo.evaluate(img => [img.naturalWidth, img.naturalHeight, img.width, img.height]);
         assert.deepEqual(dimensions.slice(0, 2), [1280, 853]);
         assert.ok(Math.abs(dimensions[2] * 853 / 1280 - dimensions[3]) < 2);
-        assert.equal(await photo.evaluate(img => img.src), await page.locator('meta[property="og:image"]').getAttribute('content'));
+        assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),
+                     'https://pal1126.github.io' + await photo.getAttribute('src'));
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         await page.goto(new URL('search/?q=Uz-Nukem&category=news', root).href);
         await page.locator('#site-search-results a[href="' + story.pathname + '"]').waitFor();

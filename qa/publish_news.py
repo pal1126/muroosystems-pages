@@ -70,12 +70,13 @@ def publish_news(root):
         page.write_text(re.sub(r'\b90(?= items| 件|件|</p>)', '91', html))
         links = "".join(f'<li><a href="{link}">{name}</a> · {date}</li>' for date, name, link in SOURCES)
         photo = url.split(f"/{lang}/archive/")[0] + "/assets/uz-nukem-signing.webp"
+        photo_path = target.split(f"/{lang}/archive/")[0] + "/assets/uz-nukem-signing.webp"
         alt = ("UzatomとNUKEMの代表者が署名済みの設立文書を掲げる様子" if lang == "ja" else
                "Representatives of Uzatom and NUKEM holding the signed founding documents")
         caption = ("Uz-Nukem Engineering設立文書の調印式（2026年12月18日、タシケント）" if lang == "ja" else
                    "Signing ceremony for Uz-Nukem Engineering, Tashkent, 18 December 2026")
         figure = (f'<figure class="signing-photo" style="margin:1.5rem auto;max-width:100%">'
-                  f'<a href="{photo}"><img src="{photo}" width="1280" height="853" alt="{alt}" '
+                  f'<a href="{photo_path}"><img src="{photo_path}" width="1280" height="853" alt="{alt}" '
                   f'style="display:block;width:100%;height:auto;object-fit:contain"></a>'
                   f'<figcaption style="margin-top:.6rem;font-size:.9em">{caption}</figcaption></figure>')
         body = (f'<p>{lead}</p>{figure}<h2>{role}</h2><p>{scope}</p><h2>{skills}</h2><p>{training}</p>'
