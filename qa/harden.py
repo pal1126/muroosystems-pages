@@ -50,8 +50,8 @@ def harden(root):
         html=re.sub(r'<a\s+[^>]*>',protect,html,flags=re.I)
         source=" ".join(sorted(inline)) if inline else ("'self'" if '<script ' in html else "'none'")
         policy=("default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; "
-                "script-src "+source+"; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; "
-                "img-src 'self' data:; font-src 'self' data:; connect-src 'self'; "
+                "script-src "+source+"; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+                "img-src 'self' data:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self'; "
                 "media-src 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'")
         meta=(f'<meta data-site-policy="1" http-equiv="Content-Security-Policy" content="{policy}">'
               '<meta data-site-policy="1" name="referrer" content="strict-origin-when-cross-origin">')
