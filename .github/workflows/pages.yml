@@ -66,7 +66,13 @@ jobs:
           npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/search-qa" playwright@1.56.1
           for suite in search-recovery home-hero print-pages visitor-journeys; do
             cp "qa/$suite.cjs" "$RUNNER_TEMP/search-qa/"
-            node "$RUNNER_TEMP/search-qa/$suite.cjs"
+            if ! node "$RUNNER_TEMP/search-qa/$suite.cjs" > "$RUNNER_TEMP/$suite.log" 2>&1; then
+              tail -30 "$RUNNER_TEMP/$suite.log" | while IFS= read -r line; do
+                echo "::error title=$suite::${line//%/%25}"
+              done
+              exit 1
+            fi
+            cat "$RUNNER_TEMP/$suite.log"
           done
       - name: Confirm the upload matches the tested release
         run: |
