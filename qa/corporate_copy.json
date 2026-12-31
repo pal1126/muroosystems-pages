@@ -1,0 +1,150 @@
+{
+  "/": [
+    "物流の現場で使う業務システムから、データセンターの電力・冷却設備まで。ムロオシステムズは、日々の業務を支える仕組みを設計し、グループ各社とともにエネルギー開発や原子力施設の廃止措置にも取り組んでいます。",
+    "Muroosystems designs software for logistics operations and helps plan power and cooling for data centers. Across our group, we also develop energy projects and help operators decommission nuclear facilities."
+  ],
+  "business": [
+    "倉庫での入出荷や店舗での決済を支えるデジタル事業と、計算設備や発電施設に関わるインフラ・エネルギー事業。この二つの領域で、お客様の業務と当社のプロジェクト運営にICT・AIを活用しています。",
+    "Our digital business supports operations from warehouse dispatch to in-store payments. Our infrastructure and energy teams work on computing facilities and power projects. We use ICT and AI in both our customer solutions and our own project management."
+  ],
+  "business/digital-solutions": [
+    "倉庫の在庫管理、店舗の来店客分析、大学の履修管理。現場ごとに異なる業務の流れに合わせてシステムを設計し、導入後の運用・保守まで支援します。",
+    "We design and maintain systems for warehouse inventory, visitor analysis and university administration. We work with the people who use each system to plan its rollout and support day-to-day operations."
+  ],
+  "company": [
+    "株式会社ムロオシステムズは、2006年に設立され、東京に本社を置いています。グループの親会社として、業務システムの開発を手がけるとともに、国内外のグループ会社と計算インフラ、エネルギー、原子力の各事業を進めています。",
+    "Founded in 2006, Muroosystems Corporation is the Tokyo-based parent company of the group. We develop business software and work with group companies in Japan and overseas on computing infrastructure, energy and nuclear engineering."
+  ],
+  "company/governance": [
+    "当社は事業の意思決定と執行に責任を負い、財団はガバナンスに関する助言と支援を担います。それぞれの役割と、経営理念を日々の事業運営に反映するための体制をご説明します。",
+    "Muroosystems makes and carries out business decisions. The foundation advises the company on governance. These distinct responsibilities shape how we put our management principles into practice."
+  ],
+  "company/foundation": [
+    "計算に必要な電力を、将来にわたってどう確保するか。財団は、計算技術とエネルギーの研究を支え、教育や国際交流を通じてその成果を社会に還元することを目指しています。",
+    "How can we meet the growing demand for computing power sustainably? The foundation aims to support research into computing and energy and share the results through education and international cooperation."
+  ],
+  "history": [
+    "2006年の設立以来、当社は業務システムの開発から、計算インフラやエネルギーの分野へと事業を広げてきました。拠点の変遷やNUKEM事業の取得など、主な節目を年代順にご紹介します。",
+    "Since 2006, we have expanded from business software into computing infrastructure and energy. The timeline traces changes in our locations and operations, including the acquisition of the NUKEM business."
+  ],
+  "philosophy": [
+    "お客様の課題をどう捉え、どのような基準で判断するか。グループの経営理念と行動指針、そして代表が事業に込める思いをお伝えします。",
+    "Our group philosophy and principles guide how we understand customers’ needs and make decisions. Our president explains what these commitments mean for the business."
+  ],
+  "growth-vision": [
+    "当社は、2032年に売上高100億円、2035年に150億円を目指します。業務システムの開発・運用で培った技術を生かし、デジタル、AI・計算インフラ、貿易・決済、エネルギー・原子力の各分野で事業を拡大する計画です。",
+    "We aim to reach annual sales of ¥10 billion in 2032 and ¥15 billion in 2035. Our growth plans build on our software engineering experience and span digital services, AI and computing infrastructure, trade and payments, energy and nuclear engineering."
+  ],
+  "computing": [
+    "必要な計算能力に対し、どれだけの電力と冷却能力を確保できるか。機器の選定とあわせて電源・冷却・通信の条件を検討し、施設の計画から導入、運用まで支援します。",
+    "We assess how much power, cooling and network capacity a computing workload requires. These findings guide equipment selection, facility planning, installation and ongoing operations."
+  ],
+  "energy": [
+    "キルギス共和国の水力発電事業を中心に、地域の再生可能エネルギーの活用に取り組んでいます。現地調査を通じて事業化の条件を見極め、関係者と実施に向けた協議を進めます。",
+    "Our renewable energy work focuses on hydropower in the Kyrgyz Republic. We survey potential sites, assess project feasibility and work with local partners to agree on the steps needed for development."
+  ],
+  "energy/mmps": [
+    "MMPS（Modular Multi-Layer Protection System）は、重要なエネルギー施設の被害軽減を目指す開発中の構想です。交換可能な防護モジュールと設備の状態把握を組み合わせ、損傷後の点検や復旧に役立てる方法を検討しています。",
+    "MMPS (Modular Multi-Layer Protection System) is a concept under development to limit damage to critical energy facilities. We are studying how replaceable protective modules and condition monitoring could aid inspection and recovery after damage."
+  ],
+  "energy/super-rockbox": [
+    "Super RockBOXは、金網のユニットに石材を詰めて組み上げるガビオンです。護岸や斜面の保護、侵食対策、擁壁などの用途に応じて、地盤や水の流れ、荷重、施工条件から適用の可否を検討します。",
+    "Super RockBOX is a gabion system made of stone-filled wire mesh units. We assess soil, water flow, loads and site access to determine its suitability for riverbanks, slope protection, erosion control and retaining walls."
+  ],
+  "integration": [
+    "原子力発電所から計算設備に電力を供給する場合、計算負荷の変動にどう対応するか。両施設の独立性を保つことを前提に、電力供給や冷却に関する技術面・事業面の条件を検討しています。",
+    "We are studying how nuclear power plants could supply computing facilities as demand fluctuates. The assessment covers the technical and commercial requirements for power and cooling while keeping the two facilities operationally independent."
+  ],
+  "nuclear": [
+    "原子力施設の開発・建設から運転支援、廃止措置まで、事業者が直面する技術課題は段階ごとに変わります。当社はグループ会社のNUKEM Technologiesとともに、各段階に応じた技術評価とエンジニアリングを提供します。",
+    "We work with our group company NUKEM Technologies to help nuclear operators assess technical options and make engineering decisions throughout development, construction, operation and decommissioning."
+  ],
+  "nuclear/cases": [
+    "廃止措置や廃棄物管理など、NUKEMが携わった案件を技術分野とプロジェクトの段階から絞り込めます。",
+    "Filter NUKEM projects by technical field and project stage to find relevant experience in areas such as decommissioning and waste management."
+  ],
+  "fremes": [
+    "廃止措置や環境修復で生じる大量の土壌やコンクリートがれきを、FREMESで測定・選別します。測定結果と選別の履歴を記録し、処理先の判断や後日の確認に役立てます。",
+    "FREMES measures and sorts large volumes of soil and concrete rubble from decommissioning and remediation sites. Records of measurements and sorting decisions help teams select treatment routes and trace material later."
+  ],
+  "triso": [
+    "高温ガス炉向け燃料の製造に取り組む事業者に、技術助言を行います。研究機関と連携し、製造工程や工場の設計、燃料の適格性評価から生産の立ち上げまでを支援します。",
+    "We advise organizations developing fuel for high-temperature gas-cooled reactors. Working with research institutes, we support process and plant design, fuel qualification and the start of production."
+  ],
+  "nukem-ai": [
+    "NUKEMの専門家による技術検討を支援するため、社内向けAIシステムの試作機を検証しています。出力内容は専門家が確認し、技術的な判断を行います。",
+    "We are testing an internal AI prototype to support technical reviews at NUKEM. Specialists review the output and remain responsible for engineering decisions."
+  ],
+  "nukocean": [
+    "NUKOCEANは、浮体式小型モジュール炉（SMR）による発電とデータセンターを洋上で一体化する開発構想です。",
+    "NUKOCEAN is a development concept exploring how a floating small modular reactor (SMR) could supply power to an integrated offshore data center."
+  ],
+  "projects": [
+    "計算インフラ、エネルギー、原子力の各分野で、現地のパートナーと取り組むプロジェクトをご紹介します。国・地域別に、事業の背景と公表済みの進捗をご覧いただけます。",
+    "Explore our work with local partners in computing infrastructure, energy and nuclear engineering. Each regional profile describes the project’s purpose and the progress announced to date."
+  ],
+  "products/sl-wms": [
+    "複数の荷主から商品を預かる3PL事業者向けの倉庫管理システムです。倉庫ごとの入荷・出荷状況と在庫を共有し、離れた拠点からも荷主別に確認できます。",
+    "SL-WMS gives third-party logistics providers a shared view of receipts, stock and shipments across warehouses. Teams can check each client’s inventory by location."
+  ],
+  "products/syukka": [
+    "運送会社ごとに異なる荷札・送り状の発行と出荷データの送信を、一つの業務フローにまとめます。複数の運送会社との出荷EDIに対応します。",
+    "Shipping teams can print carrier-specific labels and waybills and send dispatch data through a single workflow. The system supports electronic data interchange (EDI) with multiple carriers."
+  ],
+  "products/unyu": [
+    "小口配送を担う営業所で、送り状や配送状況、請求・入金の情報をまとめて管理できます。現場で入力した情報をもとに、配送後の代金回収まで確認できます。",
+    "Parcel delivery branches can track waybills, delivery status, invoices and payments together. Staff can follow each shipment from the first data entry through collection of payment."
+  ],
+  "products/jaics-l": [
+    "アパレル物流の出荷データと荷渡し情報を結び、荷札や帳票の作成に活用します。運賃の照合や輸送実績の確認にも同じ情報を使えます。",
+    "JAICS-L links dispatch and handover records for apparel shipments. Logistics teams use those records to prepare labels and documents, check freight charges and review shipment history."
+  ],
+  "products/alcs": [
+    "教員は授業中に画面や教材を共有し、投票で学生の意見を集められます。グループでの話し合いから課題の回収まで、一連の授業活動を支援します。",
+    "With ALCS, instructors can share screens and materials, poll students, organize group discussions and collect assignments during class."
+  ],
+  "products/univ": [
+    "入学手続で登録した学生情報を、履修登録、成績管理、卒業時の確認まで一貫して利用できます。大学の教務担当者が学生一人ひとりの履修状況を把握できる仕組みです。",
+    "University staff can follow each student’s academic progress from enrollment to graduation. Course registrations, grades and graduation checks draw on a shared student record."
+  ],
+  "products/catchbox": [
+    "教室や会場で、次に発言する人へ手渡したり、投げ渡したりできるマイクです。授業の意見交換や講演後の質疑応答で、参加者の声を会場全体に届けます。",
+    "Participants can pass or toss the Catchbox microphone to the next speaker. It lets the whole room hear questions and comments during class discussions, meetings and live events."
+  ],
+  "products/cloud-security-camera": [
+    "施設の管理者は、離れた場所からライブ映像や録画をクラウド経由で確認できます。誰に映像を共有し、どのような場合に通知するかを、施設の運用に合わせて検討します。",
+    "Facility managers can view live and recorded video remotely through the cloud. We help teams decide who needs access to footage and when staff should receive alerts."
+  ],
+  "products/customer-flow": [
+    "どの時間帯に混み合い、どこで人が立ち止まるのか。店舗や商業施設、教育施設の条件に合った方法で人の動きを計測し、来訪数や滞在時間、動線をクラウドで分析します。",
+    "When do crowds form, and where do visitors spend time? We select a measurement method suited to each store, commercial property or campus and analyze visitor counts, dwell times and movement patterns in the cloud."
+  ],
+  "products/trade-dx": [
+    "海外からの調達、輸出入、販売、支払いに関わる書類と物流情報をクラウドに集約します。国や部門をまたいで、担当者が同じ取引の進捗を確認できます。",
+    "Teams in different countries can track the same transaction from procurement through import or export, sale and payment. Trade documents and shipping information are available together in the cloud."
+  ],
+  "products/mps": [
+    "店舗や学校でのコード決済について、利用者が支払う場面から精算までの流れを設計します。窓口での受付方法や精算条件に合わせて運用を組み立てます。",
+    "We help retailers and schools set up code-based payments. The workflow reflects how each location accepts payments and how funds are settled."
+  ],
+  "careers": [
+    "お客様の業務を知り、システムを提案・開発する仕事。原子力施設の設計や試運転に携わる仕事。ムロオシステムズとグループ各社での働き方や、職種ごとの応募条件をご確認ください。",
+    "Explore roles across our group, from understanding customers’ operations and designing software to engineering and commissioning nuclear facilities. Check each role for availability and application requirements."
+  ],
+  "careers/nukem": [
+    "原子力発電所のプロジェクトで、設計、工程や品質の管理、施工監理、試運転を担う専門職をご紹介します。各職種がどの段階で、どのような責任を担うかをご覧ください。",
+    "Explore the responsibilities of NUKEM specialists at each stage of a nuclear power project, from engineering and project management to construction supervision and commissioning."
+  ],
+  "recruitment-details": [
+    "開発エンジニア、企画提案営業、Webエンジニアの担当業務をご紹介します。現在の募集状況や雇用条件については、希望職種を添えて採用窓口にお問い合わせください。",
+    "Compare responsibilities in software development, consultative sales and web engineering. For current openings and employment terms, contact our recruitment team and specify the role that interests you."
+  ],
+  "contact": [
+    "製品の導入、原子力技術、海外での事業連携、採用に関するお問い合わせは、ムロオシステムズが承ります。ご相談の内容に応じて、担当部門におつなぎします。",
+    "Contact Muroosystems about products, nuclear engineering, international partnerships or careers. Tell us what you would like to discuss so we can direct your inquiry to the right team."
+  ],
+  "news": [
+    "ムロオシステムズとグループ各社の事業の進捗、製品・技術に関する発表、各種方針のお知らせを掲載しています。",
+    "Read project updates, product and technology announcements and policy notices from Muroosystems and our group companies."
+  ]
+}

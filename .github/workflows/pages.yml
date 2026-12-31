@@ -46,6 +46,8 @@ jobs:
           python qa/update-contact.py
           python qa/publish_news.py public
           python qa/uzbekistan.py public
+          python -m pip install lxml==6.1.1
+          python qa/corporate_copy.py public
           python qa/section_links.py public
           python qa/sitemap_languages.py public https://pal1126.github.io/muroosystems-pages
           python qa/prepare_print.py public https://pal1126.github.io/muroosystems-pages
