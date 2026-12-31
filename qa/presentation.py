@@ -14,12 +14,48 @@ LINKS = (
 )
 
 
+def responsive_photos(root, source, cache):
+    """Keep the original file as fallback and reuse variants across languages."""
+    from PIL import Image, ImageOps
+
+    def variants(match):
+        tag, url, name = match[0], match[1], match[2]
+        if 'srcset=' in tag:
+            return tag
+        path = root / 'assets' / name
+        if not path.exists() or path.stat().st_size < 160000:
+            return tag
+        if name not in cache:
+            choices = []
+            with Image.open(path) as original:
+                photo = ImageOps.exif_transpose(original)
+                for width in (480, 800, 1200, 1680):
+                    size = min(width, photo.width)
+                    target = path.with_name(f'{path.stem}-{size}w.webp')
+                    photo.resize((size, round(size * photo.height / photo.width)), Image.Resampling.LANCZOS).save(target, quality=88)
+                    choices.append((target.name, size))
+                    if size == photo.width:
+                        break
+            cache[name] = choices
+        srcset = ', '.join(f'{url[:-len(name)]}{file} {w}w' for file, w in cache[name])
+        return tag[:-1] + f' srcset="{srcset}" sizes="(max-width: 800px) 100vw, 58vw">'
+
+    return re.sub(r'<img [^>]*?src="([^"]*/assets/(hydro\.png|campus\.png|nukocean-vision\.png|triso\.jpg))"[^>]*>', variants, source)
+
+
 def apply_presentation(root):
+    cache = {}
+    script = root / 'assets/site.js'
+    viewer = Path(__file__).with_name('diagram-viewer.js').read_text()
+    if viewer not in script.read_text():
+        with script.open('a') as out:
+            out.write('\n' + viewer)
     copyfile(Path(__file__).with_name('presentation.css'), root / 'assets/presentation.css')
     for path in root.rglob('index.html'):
         source = path.read_text()
         if 'class="menu-toggle"' not in source or 'class="ms-links"' in source:
             continue
+        source = responsive_photos(root, source, cache)
         logo = re.search(r'<a class="logo" href="(.*?/(ja|en)/)"', source)
         if not logo:
             raise ValueError(path)
@@ -39,7 +75,7 @@ def apply_presentation(root):
           <a class="ms-language" aria-label="{'English' if other == 'en' else 'Japanese'}" href="{target}" lang="{other}" hreflang="{other}">{label}</a>
         </div>'''
         source = source.replace('<button type="button" class="menu-toggle"', shortcuts + '<button type="button" class="menu-toggle"', 1)
-        style = f'<link rel="stylesheet" href="{prefix}assets/presentation.css?v=1" media="screen">'
+        style = f'<link rel="stylesheet" href="{prefix}assets/presentation.css?v=2" media="screen">'
         path.write_text(source.replace('</head>', style + '</head>', 1))
 
 

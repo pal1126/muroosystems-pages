@@ -4,6 +4,34 @@ from html import unescape, escape
 from urllib.parse import quote
 import sys,json,re
 
+def executive_management(s, lang):
+    def t(j,e): return j if lang == 'ja' else e
+    label=t('顧問','Advisors')
+    advisors=[
+        (t('海外事業開発アドバイザー','Advisor for International Business Development'),
+         t('勝亦 孝彦','Takahiko Katsumata'),
+         t('元 駐トルコ日本国特命全権大使','Former Ambassador of Japan to Türkiye')),
+        (t('原子力事業アドバイザー','Advisor for Nuclear Energy'),
+         t('堀 雅人','Masato Hori'),
+         t('元 国際原子力機関（IAEA）上級技術専門官','Former Senior Technical Officer, International Atomic Energy Agency (IAEA)')),
+    ]
+    cards=''.join(f'<div><dt>{role}</dt><dd>{name} <span class="corporate-secondary">{bio}</span></dd></div>' for role,name,bio in advisors)
+    block=f'<aside id="advisors" class="leadership-auditor" aria-labelledby="advisors-title"><h3 id="advisors-title">{label}</h3><dl class="leadership-list advisor-list">{cards}</dl></aside>'
+    role = t('執行役員', 'Executive Officer')
+    name = t('高田　義史', 'Yoshifumi Takata')
+    # Remove the former board placement before inserting the executive advisory group.
+    s = re.sub(r'<aside id="advisors".*?</aside>', '', s, flags=re.S)
+    start = s.index('<section class="wrap section organization-section"')
+    end = s.index('<h3 id="departments-title"', start)
+    section = s[start:end]
+    if name not in section:
+        pos = section.rindex('</dl>')
+        section = section[:pos] + f'<div><dt>{role}</dt><dd>{name}</dd></div>' + section[pos:]
+    if section.count(f'<dt>{role}</dt>') != 2 or section.count(name) != 1:
+        raise ValueError('Expected two executive officers')
+    return s[:start] + section + block + s[end:]
+
+
 def refresh(root):
     for lang in ('ja','en'):
         ja=lang=='ja'
@@ -101,19 +129,7 @@ def refresh(root):
             old=s
             s=replace(s)
             if route=='company':
-                label=t('顧問','Advisors')
-                advisors=[
-                    (t('海外事業開発アドバイザー','Advisor for International Business Development'),
-                     t('勝亦 孝彦','Takahiko Katsumata'),
-                     t('元 駐トルコ日本国特命全権大使','Former Ambassador of Japan to Türkiye')),
-                    (t('原子力事業アドバイザー','Advisor for Nuclear Energy'),
-                     t('堀 雅人','Masato Hori'),
-                     t('元 国際原子力機関（IAEA）上級技術専門官','Former Senior Technical Officer, International Atomic Energy Agency (IAEA)')),
-                ]
-                cards=''.join(f'<div><dt>{role}</dt><dd>{name} <span class="corporate-secondary">{bio}</span></dd></div>' for role,name,bio in advisors)
-                block=f'<aside id="advisors" class="leadership-auditor" aria-labelledby="advisors-title"><h3 id="advisors-title">{label}</h3><dl class="leadership-list leadership-executives">{cards}</dl></aside>'
-                s,n=re.subn(r'(<aside [^>]*aria-labelledby="auditor-title"[^>]*>.*?</aside>)(?:<aside id="advisors".*?</aside>)?',lambda m:m[1]+block,s,flags=re.S)
-                if n!=1 or s.count('id="advisors"')!=1:raise ValueError(f'Check advisors section in {path}')
+                s=executive_management(s,lang)
             if not route:
                 heading=t('技術をつなぎ、<br>産業を支える。','Bringing technologies together to support industry.')
                 copy=t('2006年に広島で創業したムロオシステムズは、物流や商取引を支える情報システムから、社会インフラへと事業を広げてきました。私たちの出発点は、いつも現場の声です。グループ各社が国や分野を越えて知恵と技術を持ち寄り、お客様や地域の皆さまとともに、長く役立つ仕組みをつくります。',
