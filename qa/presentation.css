@@ -220,3 +220,49 @@ dialog.diagram-viewer[open] {
 }
 body main .digital-media-case-index p {font-size:14px!important;letter-spacing:.06em;line-height:1.55}
 body main p.eyebrow {overflow-wrap:anywhere}
+
+/* Business overview. The two section links below the introduction provide direct paths. */
+body #business-top.business-profile-head {
+  display:grid!important;
+  grid-template-columns:minmax(0,2fr) minmax(0,3fr)!important;
+  grid-template-rows:auto auto!important;
+  align-content:center;
+  gap:16px clamp(36px,6vw,96px)!important;
+  min-height:0!important;
+  padding-block:clamp(56px,6vw,96px)!important;
+  background:linear-gradient(115deg,#081f33,#143c55)!important;
+  border-bottom-width:3px!important;
+}
+body #business-top.business-profile-head::before,
+body #business-top.business-profile-head h1::after,
+body #business-top .business-hero-cta {display:none!important}
+body #business-top.business-profile-head > .eyebrow {
+  grid-area:1/1!important;align-self:end!important;margin:0!important;
+}
+body #business-top.business-profile-head h1 {
+  grid-area:2/1!important;align-self:start!important;margin:0!important;
+  font-size:clamp(36px,3.6vw,60px)!important;line-height:1.22!important;
+}
+body #business-top .business-hero-summary {
+  grid-area:1/2/3/3!important;align-self:center!important;
+  margin:0!important;padding:6px 0 6px clamp(24px,3vw,48px)!important;
+  border-left:1px solid #80a1b5!important;
+  box-sizing:border-box;
+}
+body #business-top .business-hero-summary p.intro {
+  color:#f1f7fb!important;margin:0!important;
+  font-size:clamp(17px,1.32vw,21px)!important;text-wrap:pretty;
+}
+body main .business-hub-nav a::after {content:"↓";color:#b22236;margin-left:auto;font-size:20px}
+@media(max-width:900px){
+  body #business-top.business-profile-head {
+    grid-template-columns:100%!important;
+    grid-template-rows:auto auto auto!important;
+    padding-block:40px!important;row-gap:14px!important;
+  }
+  body #business-top .business-hero-summary {
+    grid-area:3/1!important;border:0!important;padding:4px 0 0!important;
+  }
+  body #business-top .business-hero-summary p.intro {font-size:16px!important}
+  body #business-top.business-profile-head h1 {font-size:clamp(30px,7.2vw,40px)!important}
+}
