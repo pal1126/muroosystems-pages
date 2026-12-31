@@ -170,19 +170,22 @@ function applyFilters(push) {
   persist(push);
   filter();
 }
+// The results load asynchronously. Restore position only after the list exists.
+if (history.state?.visitedSearchResult) history.scrollRestoration = 'manual';
 function focusVisitedResult() {
   const href = history.state?.visitedSearchResult;
   if (!href || !index) return;
   const link = Array.from(results.querySelectorAll('h2 a')).find(item => item.href === href);
   if (link) {
     link.focus({preventScroll: true});
-    link.scrollIntoView({block: 'nearest', behavior: 'instant'});
+    link.scrollIntoView({block: 'center', behavior: 'instant'});
   }
 }
 results.addEventListener('click', event => {
   const link = event.target.closest('h2 a');
   if (!link || event.defaultPrevented || event.button !== 0 ||
       event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  history.scrollRestoration = 'manual';
   history.replaceState({...history.state, visitedSearchResult: link.href}, '');
 });
 window.addEventListener('pageshow', event => {
