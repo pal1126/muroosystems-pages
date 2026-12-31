@@ -20,7 +20,7 @@ def prepare_hero(root):
         html = file.read_text()
         def picture(match):
             candidates = ", ".join(f"{match[3]}modular-{w}.webp {w}w" for w in widths)
-            sizes = "(max-width: 760px) 100vw, (max-width: 1440px) 48vw, 700px"
+            sizes = "(max-width: 760px) 100vw, 64vw"
             return f'{match[1]}<picture><source type="image/webp" srcset="{candidates}" sizes="{sizes}">{match[2]}</picture>'
         html, count = image_tag.subn(picture, html, count=1)
         if not count and file.parent != root and 'modular-480.webp' not in html:

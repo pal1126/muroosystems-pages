@@ -53,6 +53,7 @@ jobs:
           python qa/prepare_print.py public https://pal1126.github.io/muroosystems-pages
           python -m pip install Pillow==13.0.0
           python qa/responsive_hero.py public
+          python qa/presentation.py public
           cp public/ja/index.html public/index.html
           python qa/harden.py public
           find public -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/release.sha256"
