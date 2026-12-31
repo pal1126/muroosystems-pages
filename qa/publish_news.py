@@ -9,6 +9,11 @@ PREVIOUS = "db548202c61a"
 DATE = "2026-12-18"
 SOURCES = [
     ("2026-12-18", "Muroosystems", "https://www.muroosystems.com/news20261218/"),
+    ("2026-12-21", "JAIF", "https://www.jaif.or.jp/journal/japan/38268.html"),
+    ("2026-12-22", "World Nuclear News", "https://www.world-nuclear-news.org/articles/nukem-and-uzatom-form-joint-venture"),
+    ("2026-12-21", "The Times of Central Asia", "https://timesca.com/uzbekistan-nuclear-energy-program-expands-beyond-russia/"),
+    ("2026-12-18", "Interfax", "https://www.interfax.ru/business/1137586"),
+    ("2026-12-19", "Daryo", "https://daryo.uz/en/2026/12/19/uzbekistan-germanys-nukem-establish-joint-venture-for-nuclear-plant-construction/"),
     ("2026-12-18", "Gazeta.uz", "https://www.gazeta.uz/ru/2026/12/18/uz-nukem/"),
     ("2026-12-19", "UzA", "https://uza.uz/en/posts/founding-documents-signed-for-the-establishment-of-the-uz-nukem-engineering-joint-venture_961558"),
     ("2026-12-20", "Qazinform", "https://qazinform.com/news/uzbekistan-taps-german-and-japanese-expertise-for-nuclear-power-development-1175aa"),
@@ -21,7 +26,7 @@ COPY = {
         "ウズベキスタン国営通信（UzA）によると、合弁会社は同国の原子力発電所建設計画で、発注者を技術面から支援するオーナーズエンジニアを務める予定です。UZATOMの発表を伝えたGazeta.uzは、設計内容の評価、機器の製造・納入状況の確認、建設工事の技術監督、試運転から運転開始までの支援を主な業務として挙げています。",
         "現地の技術者育成に向けて",
         "UZATOMのアジム・アフメドハジャエフ長官は、現地の技術者が将来、複雑な技術課題を自ら解決できるよう、人材を育成する意義を強調しました。当社グループは、ドイツの原子力工学の経験と日本の技術を生かし、ウズベキスタンの技術者とともに、同国の原子力産業の安全で持続的な発展に取り組みます。",
-        "当社発表・関連報道", "更新日", "次の記事", "以前の記事"
+        "関連報道", "更新日", "次の記事", "以前の記事"
     ],
     "en": [
         "NUKEM and Uzatom sign founding documents for Uz-Nukem Engineering",
@@ -30,7 +35,7 @@ COPY = {
         "Uzbekistan’s national news agency, UzA, reports that the joint venture is expected to serve as the owner’s engineer during construction of Uzbekistan’s nuclear power plant. According to Gazeta.uz, citing Uzatom, its responsibilities will include reviewing designs, monitoring equipment manufacture and delivery, overseeing construction from a technical standpoint and supporting commissioning and entry into operation.",
         "Developing local engineering expertise",
         "Uzatom Director Azim Ahmedkhujayev highlighted the importance of training Uzbek engineers to resolve complex technical issues independently. Our group aims to bring German nuclear engineering experience and Japanese technology to the partnership, working with Uzbek specialists to support the safe, sustainable development of the country’s nuclear industry.",
-        "Company announcement and media coverage", "Updated", "Newer article", "Older article"
+        "Media coverage", "Updated", "Newer article", "Older article"
     ]
 }
 
@@ -102,7 +107,40 @@ def publish_news(root):
         it_card = re.sub(r'</strong><span>.*?</span>', f'</strong><span> {it_lead}</span>', italy(card), flags=re.S)
         html = html.replace(card, new_card + it_card + card, 1)
         page.write_text(re.sub(r'\b90(?= items| 件|件|</p>)', '92', html))
-        links = "".join(f'<li><a href="{link}">{name}</a> · {date}</li>' for date, name, link in SOURCES)
+        announcement, *press = SOURCES
+        notes = {
+            "JAIF": ("当社の発表をもとに、2025年12月の協力覚書から合弁会社設立までの経緯と、ジザク州の発電所建設計画を解説。",
+                     "Drawing on our announcement, the article traces the venture back to the December 2025 memorandum and outlines the plant project in Jizzakh."),
+            "World Nuclear News": ("NUKEMとUZATOMの両代表の発言を交え、現地の技術者への知識や経験の継承に焦点を当てています。",
+                                   "Quotes senior representatives of NUKEM and Uzatom on sharing engineering knowledge and practical experience with Uzbek specialists."),
+            "The Times of Central Asia": ("記者のSadokat Jalolova氏が、ウズベキスタンの原子力開発における各国の役割と、発注者を支える合弁会社の位置づけを解説。",
+                                          "Sadokat Jalolova examines how the venture’s work for the plant owner fits into Uzbekistan’s wider international nuclear partnerships."),
+            "Interfax": ("UZATOMの発表を引用し、設立文書への署名と発注者側の技術支援について報道。",
+                         "Cites Uzatom on the signing and the venture’s intended role as the owner’s engineer."),
+            "Daryo": ("UZATOM広報部の発表に基づき、機器の製造・納入の確認や現地技術者の育成について報道。",
+                      "Cites Uzatom’s press service on equipment oversight and the training of local engineers."),
+            "Gazeta.uz": ("UZATOMの発表に基づき、設計評価から試運転までの支援内容を紹介。",
+                          "Cites Uzatom on the scope of engineering support, from design reviews to commissioning."),
+            "UzA": ("合弁会社が担う予定のオーナーズエンジニアの役割を紹介。",
+                    "Reports on the joint venture’s planned role as owner’s engineer."),
+            "Qazinform": ("UzAを引用し、ウズベキスタンの原子力開発におけるドイツと日本の協力を紹介。",
+                          "Cites UzA on German and Japanese cooperation in Uzbekistan’s nuclear power development."),
+        }
+        def citation(record):
+            date, name, link = record
+            note = notes.get(name, ("", ""))[0 if ja else 1]
+            language = "ja" if name in ("Muroosystems", "JAIF") else "ru" if name in ("Interfax", "Gazeta.uz") else "en"
+            label = {"ja": ("日本語", "Japanese"), "ru": ("ロシア語", "Russian"), "en": ("英語", "English")}[language][0 if ja else 1]
+            if name == "JAIF":
+                name = "原子力産業新聞（日本原子力産業協会）" if ja else "Japan Atomic Industrial Forum (JAIF) – Genshiryoku Sangyo Shimbun"
+            detail = f'<br>{note}' if note else ''
+            return f'<li><a href="{link}" hreflang="{language}">{name}</a> · <time datetime="{date}">{date}</time> · {label}{detail}</li>'
+        company = "当社発表" if ja else "Company announcement"
+        background = "専門紙・地域メディアによる解説" if ja else "Industry and regional perspectives"
+        reports = "通信社・現地メディアの報道" if ja else "News agencies and local media"
+        features = {"JAIF", "World Nuclear News", "The Times of Central Asia"}
+        links = "".join(citation(record) for record in press if record[1] in features)
+        dispatches = "".join(citation(record) for record in press if record[1] not in features)
         photo = url.split(f"/{lang}/archive/")[0] + "/assets/uz-nukem-signing.webp"
         photo_path = target.split(f"/{lang}/archive/")[0] + "/assets/uz-nukem-signing.webp"
         alt = ("UzatomとNUKEMの代表者が署名済みの設立文書を掲げる様子" if lang == "ja" else
@@ -114,7 +152,9 @@ def publish_news(root):
                   f'style="display:block;width:100%;height:auto;object-fit:contain"></a>'
                   f'<figcaption style="margin-top:.6rem;font-size:.9em">{caption}</figcaption></figure>')
         body = (f'<p>{lead}</p>{figure}<h2>{role}</h2><p>{scope}</p><h2>{skills}</h2><p>{training}</p>'
-                f'<h2>{sources}</h2><ul>{links}</ul><p>{updated} · <time datetime="2026-12-21">2026-12-21</time></p>')
+                f'<h2>{company}</h2><ul>{citation(announcement)}</ul>'
+                f'<h2>{sources}</h2><h3>{background}</h3><ul>{links}</ul>'
+                f'<h3>{reports}</h3><ul>{dispatches}</ul><p>{updated} · <time datetime="2026-12-31">2026-12-31</time></p>')
         start = template.index('<div class="original-prose"')
         end = template.index('<a class="text-link article-back"', start)
         content = revise(template[:start]) + f'<div class="original-prose" lang="{lang}">{body}</div>'
@@ -137,10 +177,10 @@ def publish_news(root):
                                   f'<meta name="twitter:image:alt" content="{alt}"></head>')
         content = content.replace('"@type":"Article"', f'"@type":"Article","image":"{photo}"')
         article.parent.mkdir(exist_ok=True)
-        article.write_text(content.replace('"datePublished":"2026-12-18"', '"datePublished":"2026-12-18","dateModified":"2026-12-21"'))
+        article.write_text(content.replace('"datePublished":"2026-12-18"', '"datePublished":"2026-12-18","dateModified":"2026-12-31"'))
         previous.write_text(re.sub(
             r'(<nav class="article-pagination"[^>]*>)', r'\1' + italy(old_link).replace(older, newer), template))
-        text = " ".join(copy[:6])
+        text = " ".join(copy[:6] + [r[1] for r in press] + ["原子力産業新聞" if ja else "Genshiryoku Sangyo Shimbun"])
         for kind in ("site", "source"):
             path = root / "assets" / f"{kind}-search-{lang}.json"
             data = json.loads(path.read_text())

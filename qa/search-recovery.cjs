@@ -179,7 +179,9 @@ const { chromium } = require('playwright');
         await headline.click();
         await page.waitForURL(story.href);
         assert.match(await page.locator('h1').innerText(), /Uz-Nukem Engineering/);
-        assert.equal(await page.locator('.original-prose li a').count(), 4);
+        const coverage = await page.locator('.original-prose li a').evaluateAll(links => links.map(a => a.hostname));
+        assert.deepEqual(coverage, ['www.muroosystems.com', 'www.jaif.or.jp', 'www.world-nuclear-news.org',
+          'timesca.com', 'www.interfax.ru', 'daryo.uz', 'www.gazeta.uz', 'uza.uz', 'qazinform.com']);
         const photo = page.locator('.signing-photo img');
         await photo.evaluate(img => img.decode());
         const dimensions = await photo.evaluate(img => [img.naturalWidth, img.naturalHeight, img.width, img.height]);
